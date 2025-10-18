@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <title>Hareruya Forwarder</title>
+</head>
+
+<body style="text-align: center;" style="color: rgb(255, 255, 255);">
+
+  <h2 style="color: rgb(0, 0, 0);" id="message">
+    Searching...
+  </h2>
+
+  <footer>
+    <p>For <a href="https://www.hareruyamtg.com/en/">Hareruya</a>. Your place for MTG cards in Japan.</p>
+    <p>Add it as a search engine in your browser
+      using <a href="TBD">Mycroft
+        Project</a></p>
+    <p>By @pacoworks</p>
+    <button style="color: rgb(0, 0, 0);" onclick="history.back()">
+      Back
+    </button>
+  </footer>
+
+  <script>
+    const message = document.getElementById("message");
+
+    const urlParams = new URLSearchParams(window.location.search);
+    const q = urlParams.get('q');
+    const s = urlParams.get('s');
+    if (!s) {
+      message.innerText = "Please set a shop parameter such as ?s=osaka";
+    } else if (!q) {
+      message.innerText = "Please set a query parameter such as ?q=terminate";
+    } else {
+      const targetUrl = `https://shops.hareruyamtg.com/${s}/products/search/result/?product=${q}`;
+      message.innerHTML = `Searching for: <a id="link" href=${targetUrl}>${q}</a>`;
+      window.location.assign(targetUrl);
+    }
+  </script>
+
+</body>
